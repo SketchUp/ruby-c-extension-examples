@@ -200,10 +200,15 @@ link against the framework. Copy with a tool that keeps symbolic links:
 rsync -a --exclude 'Versions/*/lib' <new>/Ruby.framework/ ThirdParty/lib/mac/X.Y/Ruby.framework/
 ```
 
-Before committing, check that git still sees the links as links:
+Before committing, stage the framework and check that git recorded the links
+as links. `git ls-files -s` reads the index, so an unstaged copy still shows
+the previous modes. Every link in the tree above must be mode `120000`. A mode
+of `100644` on `Ruby`, `Resources`, `Versions/Current`, or a `libruby*.dylib`
+link means git stored that link as a regular file:
 
 ```
-git ls-files -s ThirdParty/lib/mac/X.Y/Ruby.framework | grep ^120000
+git add ThirdParty/lib/mac/X.Y/Ruby.framework
+git ls-files -s ThirdParty/lib/mac/X.Y/Ruby.framework
 ```
 
 ### 3. Add the Xcode target

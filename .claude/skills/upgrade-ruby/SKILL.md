@@ -71,8 +71,10 @@ Two mistakes that earlier upgrades made, so don't copy them:
   with the same command for `(OLD)`.
 - Check that no existing version lost files: `git diff --stat main -- ThirdParty`
   should only list additions under the new `X.Y` folders and library.
-- On macOS, check `git ls-files -s ThirdParty/lib/mac/X.Y/Ruby.framework`. The
-  framework links must have mode `120000`.
+- On macOS, stage `ThirdParty/lib/mac/X.Y/Ruby.framework` and then run
+  `git ls-files -s` on it. The command reads the index, so an unstaged copy
+  still shows the previous modes. The framework links must be mode `120000`.
+  A `100644` on those paths means the link was stored as a regular file.
 - Build the platform you're on with the commands from `UPGRADING.md`, Debug and
   Release, both projects on Windows. If a build tool is missing, say so and give
   the user the command to run.
