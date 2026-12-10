@@ -65,7 +65,13 @@ Two mistakes that earlier upgrades made, so don't copy them:
 ## 4. Verify
 
 - Diff the new headers against the source the user gave you. Ignore line
-  endings (`diff -rq --strip-trailing-cr`) and expect no differences.
+  endings (`diff -rq --strip-trailing-cr`). Expect no differences, except the
+  two changes the guide allows:
+  - On macOS, `ruby/config.h` may be the shim, with the full config moved to
+    `arm64-darwin/ruby/config.h`. Diff that relocated file against the original
+    `ruby/config.h`. The shim must match the one in `UPGRADING.md`.
+  - An `_MSC_VER` guard change, and only when the build failed with
+    `MSC version unmatch`. The commit message has to say why.
 - Count the configurations. Each file should mention the new version as often
   as the `OLD` one: compare `git grep -c "(X.Y)|x64" -- '*.vcxproj' '*.sln'`
   with the same command for `(OLD)`.

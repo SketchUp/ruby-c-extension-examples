@@ -196,7 +196,11 @@ Ruby.framework/
 Leave out `Versions/X.Y.Z/lib/`, the standard library and gems. Extensions only
 link against the framework. Copy with a tool that keeps symbolic links:
 
+`X.Y` is a new directory, and rsync does not create missing parent directories.
+Create it first:
+
 ```
+mkdir -p ThirdParty/lib/mac/X.Y
 rsync -a --exclude 'Versions/*/lib' <new>/Ruby.framework/ ThirdParty/lib/mac/X.Y/Ruby.framework/
 ```
 
